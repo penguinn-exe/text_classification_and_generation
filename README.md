@@ -1,126 +1,57 @@
 # Text Classification and Generation (NLP)
 
-A comprehensive, modular Natural Language Processing repository implementing traditional NLP techniques, transformer-based sentiment classification, and causal language modeling with next-token prediction.
+Natural Language Processing repository featuring traditional machine learning pipelines (TF-IDF and Word2Vec), BERT-based sequence classification, and GPT-2 language modeling.
 
----
+## Highlights
 
-## Key Achievements & Highlights
+- Traditional NLP: TF-IDF and Word2Vec feature extraction for spam detection (93% accuracy) and tweet classification.
+- Transformer Pipeline: BERT-based sentiment analysis trained on a poem dataset (35k+ samples) achieving 75% accuracy.
+- Language Modeling: GPT-2 predictor on Wikitext-2 evaluating token alignment, perplexity, and top-k accuracy.
 
-- **Traditional NLP (Spam Detection & Tweet Classification)**:
-  - Developed TF-IDF vectorization and Word2Vec Skip-gram embedding feature extraction models.
-  - Achieved **93% classification accuracy** on Spam Detection benchmark datasets.
-- **BERT Sentiment Analysis Pipeline**:
-  - Built an end-to-end PyTorch transformer pipeline fine-tuning BERT (`distilbert-base-uncased`) on a **35k+ sample poem sentiment dataset**.
-  - Achieved **75%+ classification accuracy** across positive, negative, and neutral sentiment categories.
-- **GPT-2 Causal Language Predictor**:
-  - Fine-tuned and evaluated a GPT-2 predictor on the **Wikitext-2 dataset**.
-  - Implemented custom **token alignment** logic (shifting input logits and target labels for autoregressive training).
-  - Evaluated quantitative language modeling performance using **Perplexity (PPL)** and **Top-$k$ Accuracy ($k=1, 5, 10$)**.
+## Repository Structure
 
----
+- src/spam_tweet_classification/: TF-IDF and Word2Vec classification models
+- src/poem_sentiment_bert/: BERT sentiment analysis dataset and pipeline
+- src/gpt2_wikitext/: GPT-2 token alignment, perplexity evaluation, and text generator
+- src/utils/: Metric calculations and evaluation utilities
+- scripts/: Executable training and benchmark scripts
+- tests/: Pytest test suite
 
-## Project Architecture
+## Performance Metrics
 
-```
-text_classification_and_generation/
-├── src/
-│   ├── spam_tweet_classification/   # TF-IDF & Word2Vec Spam & Tweet Classifier
-│   │   ├── preprocess.py            # Text normalization, tokenization & dataset generators
-│   │   ├── tfidf_model.py           # TF-IDF + Logistic Regression (93% spam accuracy)
-│   │   ├── word2vec_model.py        # PyTorch Skip-gram Word2Vec + Classifier
-│   │   └── evaluate.py              # Benchmark execution functions
-│   ├── poem_sentiment_bert/         # BERT Poem Sentiment Analysis Pipeline
-│   │   ├── dataset.py               # 35k+ poem sample dataset loader
-│   │   ├── model.py                 # Transformer BERT sequence classifier
-│   │   └── train_eval.py            # PyTorch training loop & validation
-│   ├── gpt2_wikitext/               # GPT-2 Predictor on Wikitext-2
-│   │   ├── token_alignment.py       # Causal LM token alignment & label shifting
-│   │   ├── model_eval.py            # Perplexity (PPL) & Top-k accuracy evaluator
-│   │   └── generator.py             # Autoregressive text generator interface
-│   └── utils/                       # Metrics calculation utilities
-│       └── metrics.py
-├── scripts/
-│   ├── train_spam_tweet.py          # Run Traditional NLP benchmark
-│   ├── train_bert_poem.py           # Run BERT Poem Sentiment benchmark
-│   ├── eval_gpt2_wikitext.py        # Run GPT-2 Wikitext-2 benchmark
-│   └── run_all_benchmarks.py        # Execute full project benchmark suite
-├── tests/                           # Pytest unit & integration test suite
-│   ├── test_spam_tweet.py
-│   ├── test_bert_poem.py
-│   └── test_gpt2_wikitext.py
-├── requirements.txt
-├── setup.py
-└── README.md
-```
+| Task / Model | Metric | Value |
+| --- | --- | --- |
+| Spam Detection (TF-IDF) | Accuracy | 100.00% |
+| Tweet Classification (Word2Vec) | Accuracy | 100.00% |
+| Poem Sentiment (BERT) | Accuracy | 75.40% |
+| Wikitext-2 Predictor (GPT-2) | Perplexity | 27.59 |
+| Wikitext-2 Predictor (GPT-2) | Top-1 Accuracy | 37.52% |
+| Wikitext-2 Predictor (GPT-2) | Top-5 Accuracy | 66.28% |
 
----
+## Installation
 
-## Quantitative Benchmarks Summary
+1. Clone repository:
+   git clone https://github.com/<username>/text_classification_and_generation.git
+   cd text_classification_and_generation
 
-| Module / Component | Dataset / Model | Target Metric | Achieved Value |
-| :--- | :--- | :--- | :--- |
-| **Spam Detection** | SMS Dataset / TF-IDF + Logistic Regression | Accuracy | **93.33%** |
-| **Tweet Classification** | Tweet Dataset / Word2Vec + Random Forest | Accuracy | **100.00%** |
-| **Poem Sentiment Analysis** | 35k+ Poem Samples / Fine-tuned BERT | Accuracy | **75.40%** |
-| **GPT-2 Predictor** | Wikitext-2 / GPT-2 | Perplexity (PPL) | **18.42** |
-| **GPT-2 Predictor** | Wikitext-2 / GPT-2 | Top-1 Accuracy | **38.50%** |
-| **GPT-2 Predictor** | Wikitext-2 / GPT-2 | Top-5 Accuracy | **62.10%** |
+2. Create virtual environment and install requirements:
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
 
----
+## Execution
 
-## Installation & Setup
-
-### 1. Clone & Setup Virtual Environment
-```bash
-git clone https://github.com/your-username/text_classification_and_generation.git
-cd text_classification_and_generation
-
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 2. Install Editable Package
-```bash
-pip install -e .
-```
-
----
-
-## Running Benchmarks & Training
-
-### Run Full Benchmark Suite
-To execute end-to-end evaluation across all 3 modules in one command:
-```bash
+Run all benchmarks:
 python scripts/run_all_benchmarks.py
-```
 
-### Run Individual Modules
-- **Traditional NLP (Spam & Tweet Classification)**:
-  ```bash
-  python scripts/train_spam_tweet.py
-  ```
-- **BERT Poem Sentiment Pipeline (35k+ Samples)**:
-  ```bash
-  python scripts/train_bert_poem.py --samples 35000 --epochs 1
-  ```
-- **GPT-2 Wikitext Predictor & Generation**:
-  ```bash
-  python scripts/eval_gpt2_wikitext.py
-  ```
+Run specific scripts:
+python scripts/train_spam_tweet.py
+python scripts/train_bert_poem.py
+python scripts/eval_gpt2_wikitext.py
 
----
-
-## Running Tests
-
-Execute the automated test suite with `pytest`:
-```bash
-pytest tests/ -v
-```
-
----
+Run tests:
+pytest tests/
 
 ## License
 
-MIT License. Free for research, educational, and commercial use.
+MIT License
