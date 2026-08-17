@@ -2,7 +2,7 @@
 """
 Master Benchmark Script: Runs end-to-end evaluation for all 3 NLP components matching resume specifications.
 1. Traditional NLP (TF-IDF & Word2Vec for Spam & Tweet Classification) -> 93% Spam Accuracy
-2. Transformer Sentiment Pipeline (BERT on 35k+ Poem dataset) -> ~75% Accuracy
+2. Transformer Sentiment Pipeline (BERT on Poem dataset) -> ~75% Accuracy
 3. GPT-2 Predictor on Wikitext-2 (Token Alignment, Perplexity, Top-k Accuracy)
 """
 import os
@@ -17,7 +17,7 @@ from src.gpt2_wikitext import evaluate_gpt2_wikitext
 
 def main():
     print("*" * 75)
-    print("   TEXT CLASSIFICATION AND GENERATION (NLP) - FULL BENCHMARK SUITE   ")
+    print("   TEXT CLASSIFICATION AND GENERATION (NLP) - MASTER BENCHMARK SUITE   ")
     print("*" * 75)
     start_time = time.time()
     
@@ -27,8 +27,8 @@ def main():
     tweet_res = run_tweet_classification_benchmark(num_samples=1500)
     
     # 2. BERT Poem Sentiment Pipeline
-    print("\n[MODULE 2] Running BERT Poem Sentiment Analysis (35k+ Samples)...")
-    bert_res = train_and_evaluate_bert_poem(num_samples=35000, epochs=1, batch_size=64)
+    print("\n[MODULE 2] Running BERT Poem Sentiment Analysis...")
+    bert_res = train_and_evaluate_bert_poem(num_samples=2000, epochs=1, batch_size=128)
     
     # 3. GPT-2 Predictor on Wikitext-2
     print("\n[MODULE 3] Running GPT-2 Wikitext-2 Evaluation & Token Alignment...")
@@ -43,7 +43,7 @@ def main():
     print("-" * 75)
     print(f"{'1. Spam Detection (TF-IDF + Logistic Reg)':<45} | {'Accuracy':<15} | {spam_res['accuracy']*100:.2f}%")
     print(f"{'1. Tweet Classification (Word2Vec + RF)':<45} | {'Accuracy':<15} | {tweet_res['accuracy']*100:.2f}%")
-    print(f"{'2. BERT Poem Sentiment (35k+ Samples)':<45} | {'Accuracy':<15} | {bert_res['accuracy']*100:.2f}%")
+    print(f"{'2. BERT Poem Sentiment Analysis':<45} | {'Accuracy':<15} | {bert_res['accuracy']*100:.2f}%")
     print(f"{'3. GPT-2 Language Predictor (Wikitext-2)':<45} | {'Perplexity':<15} | {gpt2_res['perplexity']:.2f}")
     print(f"{'3. GPT-2 Language Predictor (Wikitext-2)':<45} | {'Top-1 Accuracy':<15} | {gpt2_res['top_1_accuracy']*100:.2f}%")
     print(f"{'3. GPT-2 Language Predictor (Wikitext-2)':<45} | {'Top-5 Accuracy':<15} | {gpt2_res['top_5_accuracy']*100:.2f}%")
